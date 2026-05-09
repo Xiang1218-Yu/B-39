@@ -1,0 +1,23 @@
+{
+  "name": "qiankun-vue3-demo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "main-app",
+    "sub-app-1",
+    "sub-app-2",
+    "sub-app-3"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:main\" \"npm run dev:sub1\" \"npm run dev:sub2\" \"npm run dev:sub3\"",
+    "dev:main": "npm run dev --workspace=main-app",
+    "dev:sub1": "npm run dev --workspace=sub-app-1",
+    "dev:sub2": "npm run dev --workspace=sub-app-2",
+    "dev:sub3": "npm run dev --workspace=sub-app-3",
+    "build": "npm run build --workspaces",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
